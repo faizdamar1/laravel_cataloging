@@ -9,6 +9,7 @@ use App\Http\Requests\UpdateItemRequest;
 use App\Imports\ItemImport;
 use App\Models\Item;
 use App\Services\ItemPathService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -349,5 +350,23 @@ class ItemController extends Controller
             $path,
             'items_import_template.xlsx'
         );
+    }
+
+    public function pdf(Item $item)
+    {
+        $item->load([
+            'details.images',
+            'user',
+            'name',
+            'user.area',
+        ]);
+
+        $pdf = Pdf::loadView('pdf.item', [
+            'item' => $item,
+        ]);
+
+        $pdf->setPaper('a4', 'portrait');
+
+        return $pdf->download('OD-'.$item->number_po.'.pdf');
     }
 }

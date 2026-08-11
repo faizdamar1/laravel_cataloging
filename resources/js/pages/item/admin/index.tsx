@@ -12,6 +12,7 @@ import {
     PlusCircleIcon,
     ArrowDownOnSquareIcon,
     ArrowUpOnSquareIcon,
+    DocumentChartBarIcon,
 } from "@heroicons/react/24/outline";
 import { ImportIcon } from "lucide-react";
 import { useRef, useState } from "react";
@@ -148,6 +149,9 @@ const ItemListPage = ({ items }: ItemInterface) => {
                             <PencilIcon width={16} />
                         </button>
                     </Link>
+                </div>
+
+                <div className="mt-2 flex items-center gap-3">
 
                     <button
                         onClick={() => {
@@ -158,6 +162,14 @@ const ItemListPage = ({ items }: ItemInterface) => {
                     >
                         <TrashIcon width={16} />
                     </button>
+
+                    {/* Export pdf */}
+                    <a
+                        href={`/admin/item/${item.id}/pdf`}
+                        className="w-9 h-9 flex items-center justify-center rounded-xl bg-forest-500 hover:bg-forest-600 text-white transition"
+                    >
+                        <DocumentChartBarIcon width={16} />
+                    </a>
                 </div>
             </td>
         </tr>

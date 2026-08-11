@@ -23,11 +23,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/item/{item}/edit', [AdminItemController::class, 'edit'])->middleware('roles:0,1')->name('admin.item.edit');
     Route::put('/admin/item/{item}/update', [AdminItemController::class, 'update'])->middleware('roles:0,1')->name('admin.item.update');
     Route::delete('/admin/item/{item}/delete', [AdminItemController::class, 'destroy'])->middleware('roles:0,1')->name('name.user.destroy');
+    Route::get('/admin/item/{item}/pdf', [AdminItemController::class, 'pdf'])->middleware('roles:0,1')->name('name.user.pdf');
     Route::get('/admin/item/export', [AdminItemController::class, 'export'])->middleware('roles:0,1')->name('admin.item.export');
     Route::get('/admin/item/import', [AdminItemController::class, 'import'])->middleware('roles:0,1')->name('admin.item.import');
     Route::post('/admin/item/process_import', [AdminItemController::class, 'processImport'])->middleware('roles:0,1')->name('admin.item.process_import');
     Route::get('/admin/item/import/template', [AdminItemController::class, 'downloadTemplate'])->middleware('roles:0,1')->name('admin.item.import.template');
-
     // user
     Route::get('/admin/user', [AdminUserController::class, 'index'])->middleware('roles:1')->name('admin.user.index');
     Route::get('/admin/user/create', [AdminUserController::class, 'create'])->middleware('roles:1')->name('admin.user.create');
