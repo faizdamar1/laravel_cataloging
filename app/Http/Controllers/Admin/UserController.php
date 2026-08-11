@@ -85,7 +85,9 @@ class UserController extends Controller
             'activities' => [
                 'Receiving',
                 'Shipping',
-                'Issuing',
+                'Prepare BO',
+                'Grouping',
+                'Handover',
             ],
         ]);
     }

@@ -209,11 +209,11 @@ const ItemListPage = ({ items }: ItemInterface) => {
                             </button>
                         </Link>
 
-                        <Link href="/admin/item/import">
+                        {/* <Link href="/admin/item/import">
                             <button className="w-9 h-9 rounded-full bg-forest-500 text-white flex items-center justify-center">
                                 <ImportIcon size={18} />
                             </button>
-                        </Link>
+                        </Link> */}
                     </div>
                 </div>
 
