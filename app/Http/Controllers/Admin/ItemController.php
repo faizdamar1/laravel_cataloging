@@ -356,16 +356,11 @@ class ItemController extends Controller
     {
         $item->load([
             'details.images',
-            'user',
             'name',
             'user.area',
         ]);
 
-        $pdf = Pdf::loadView('pdf.item', [
-            'item' => $item,
-        ]);
-
-        $pdf->setPaper('a4', 'portrait');
+        $pdf = Pdf::loadView('pdf.item', compact('item'));
 
         return $pdf->download('OD-'.$item->number_po.'.pdf');
     }
