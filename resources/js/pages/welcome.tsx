@@ -10,8 +10,10 @@ interface WelcomeProps {
     items: {
         data: ItemDetail[];
     };
+    areas: Record<string, string>;
     filters: {
         search?: string;
+        area?: string;
     };
 }
 
@@ -21,36 +23,35 @@ interface GalleryState {
     initialIndex: number;
 }
 
-export default function CatalogApp({ items, filters }: WelcomeProps) {
+export default function CatalogApp({ items, areas, filters }: WelcomeProps) {
     const catalogItems = items?.data ?? [];
     const { auth } = usePage<SharedData>().props;
+
     const [searchTerm, setSearchTerm] = useState(filters.search ?? '');
+    const [selectedArea, setSelectedArea] = useState(filters.area ?? '');
+
     const [galleryState, setGalleryState] = useState<GalleryState>({
         isOpen: false,
         item: null,
         initialIndex: 0,
     });
 
-    const executeSearch = useCallback((value: string) => {
+    const executeSearch = useCallback((searchValue: string, areaValue: string) => {
         router.get(
             '/',
-            { search: value },
+            { search: searchValue, area: areaValue },
             { preserveState: true, replace: true }
         );
     }, []);
 
     useEffect(() => {
         const timer = setTimeout(() => {
-            if (searchTerm !== (filters.search ?? '')) {
-                executeSearch(searchTerm);
+            if (searchTerm !== (filters.search ?? '') || selectedArea !== (filters.area ?? '')) {
+                executeSearch(searchTerm, selectedArea);
             }
         }, 300);
         return () => clearTimeout(timer);
-    }, [searchTerm, filters.search, executeSearch]);
-
-    const handleSearchChange = (value: string) => {
-        setSearchTerm(value);
-    };
+    }, [searchTerm, selectedArea, filters.search, filters.area, executeSearch]);
 
     const openGallery = (item: ItemDetail, index: number) => {
         setGalleryState({
@@ -74,14 +75,12 @@ export default function CatalogApp({ items, filters }: WelcomeProps) {
             <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-forest-50 shadow-sm">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex justify-between items-center h-20">
-                        {/* LOGO */}
                         <div className="flex items-center gap-3 cursor-pointer">
                             <div className="w-28 sm:w-40">
                                 <img className="w-full h-auto object-contain" src="/logo.png" alt="logo" />
                             </div>
                         </div>
 
-                        {/* Auth */}
                         <div className="flex items-center gap-3">
                             {auth.user ? (
                                 <Link
@@ -105,7 +104,7 @@ export default function CatalogApp({ items, filters }: WelcomeProps) {
 
             {/* Main */}
             <main className="grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex flex-col gap-8">
-                {/* Search */}
+                {/* Search Hero Section */}
                 <section className="bg-linear-to-br from-forest-500 to-forest-700 rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden border border-forest-600">
                     <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -translate-y-1/2 translate-x-1/3"></div>
                     <div className="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center">
@@ -113,8 +112,9 @@ export default function CatalogApp({ items, filters }: WelcomeProps) {
                             Cari Data Item & Inventaris
                         </h1>
                         <p className="text-forest-100 mb-8 max-w-xl">
-                            Gunakan item kode, nama barang, atau nomor PO/OD untuk mencari data.
+                            Gunakan kode item, deskripsi, atau nomor PO untuk mencari data aset.
                         </p>
+
                         <div className="relative w-full max-w-2xl">
                             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                                 <Search className="h-6 w-6 text-gray-400" />
@@ -122,17 +122,18 @@ export default function CatalogApp({ items, filters }: WelcomeProps) {
                             <input
                                 type="text"
                                 placeholder="Ketik kode item atau nomor PO..."
-                                className="block w-full pl-12 pr-4 py-4 rounded-2xl border-0 bg-white text-gray-900 shadow-lg focus:ring-4 focus:ring-forest-300/40 sm:text-lg focus:outline-none"
+                                className="block w-full pl-12 pr-4 py-4 rounded-2xl border-0 bg-white text-gray-900 shadow-lg focus:ring-4 focus:ring-forest-300/40 sm:text-lg focus:outline-none transition"
                                 value={searchTerm}
-                                onChange={(e) => handleSearchChange(e.target.value)}
+                                onChange={(e) => setSearchTerm(e.target.value)}
                             />
                         </div>
                     </div>
                 </section>
 
-                {/* Result */}
+                {/* Result Section */}
                 <section className="flex flex-col gap-6">
-                    <div className="flex justify-between items-end border-b border-gray-200 pb-4">
+                    {/* Header Katalog & Filter Area diubah ke sini */}
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 border-b border-gray-200 pb-4">
                         <div>
                             <h2 className="text-2xl font-bold text-forest-900">
                                 Katalog Item
@@ -140,6 +141,23 @@ export default function CatalogApp({ items, filters }: WelcomeProps) {
                             <p className="text-sm text-gray-500 mt-1">
                                 Menampilkan {catalogItems.length} hasil pencarian
                             </p>
+                        </div>
+
+                        {/* Dropdown Area */}
+                        <div className="w-full sm:w-auto flex items-center gap-2">
+
+                            <select
+                                value={selectedArea}
+                                onChange={(e) => setSelectedArea(e.target.value)}
+                                className="w-full sm:w-56 px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-700 shadow-sm focus:ring-2 focus:ring-forest-500/50 focus:border-forest-500 text-sm outline-none cursor-pointer transition-shadow"
+                            >
+                                <option value="">Semua Area</option>
+                                {Object.entries(areas).map(([id, name]) => (
+                                    <option key={id} value={id}>
+                                        {name}
+                                    </option>
+                                ))}
+                            </select>
                         </div>
                     </div>
 
@@ -160,7 +178,7 @@ export default function CatalogApp({ items, filters }: WelcomeProps) {
                                 Item tidak ditemukan
                             </h3>
                             <p className="text-sm text-gray-500 mt-1">
-                                Coba gunakan kata kunci lain.
+                                Coba gunakan kata kunci atau filter area lain.
                             </p>
                         </div>
                     )}

@@ -6,10 +6,11 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
     server: {
-        host: '0.0.0.0',
-        hmr: {
-            host: '100.94.248.126',
-        },
+        host: 'localhost',
+        // host: '0.0.0.0',
+        // hmr: {
+        //     host: '100.94.248.126',
+        // },
     },
     plugins: [
         laravel({

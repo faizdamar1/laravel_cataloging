@@ -16,7 +16,7 @@ interface MasterName {
 interface MasterArea {
     id: number;
     name: string;
-    names: MasterName[];
+    names?: MasterName[];
     created_at?: string;
     updated_at?: string;
 }

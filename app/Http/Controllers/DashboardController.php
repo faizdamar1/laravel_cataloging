@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ItemDetail;
+use App\Models\MasterArea;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -19,6 +20,9 @@ class DashboardController extends Controller
     public function welcome(Request $request)
     {
         $search = $request->search;
+        $area = $request->area;
+
+        $areas = MasterArea::pluck('name', 'id');
 
         $items = ItemDetail::with([
             'item',
@@ -41,14 +45,21 @@ class DashboardController extends Controller
                         });
                 });
             })
+            ->when($area, function ($query) use ($area) {
+                $query->whereHas('item.user', function ($userQuery) use ($area) {
+                    $userQuery->where('master_area_id', $area);
+                });
+            })
             ->latest()
             ->paginate(12)
             ->withQueryString();
 
         return Inertia::render('welcome', [
             'items' => $items,
+            'areas' => $areas,
             'filters' => [
                 'search' => $search,
+                'area' => $area,
             ],
         ]);
     }
