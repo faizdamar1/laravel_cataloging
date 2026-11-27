@@ -11,6 +11,7 @@ import {
     ChevronUpDownIcon
 } from '@heroicons/react/24/outline';
 import { MasterArea } from "@/types";
+import { route } from "ziggy-js";
 
 
 interface Props {
@@ -28,7 +29,7 @@ export default function AreaIndex({ areas, filters }: Props) {
     const [search, setSearch] = useState(filters.search || '');
 
     const updateDataTable = (newParams: object) => {
-        router.get('/admin/area',
+        router.get(route('admin.area.index'),
             { ...filters, ...newParams },
             { preserveState: true, replace: true, only: ['areas', 'filters'] }
         );
@@ -118,7 +119,7 @@ export default function AreaIndex({ areas, filters }: Props) {
                                     <td className="px-6 py-4 font-semibold">{area.name}</td>
                                     <td className="px-6 py-4">
                                         <div className="flex flex-wrap gap-1.5 max-w-xs">
-                                            {area.names.map((name) => (
+                                            {area.names?.map((name) => (
                                                 <span
                                                     key={name.id}
                                                     className="inline-flex items-center rounded-full bg-muted/10 px-2 py-1 text-xs font-medium text-muted-foreground ring-1 ring-inset ring-border"

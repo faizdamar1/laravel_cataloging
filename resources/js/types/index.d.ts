@@ -89,6 +89,11 @@ interface MenuItem {
     visible: number[];
 }
 
+export interface Udin {
+    name: string;
+    umur: number;
+}
+
 export interface BreadcrumbItem {
     title: string;
     href: string;
