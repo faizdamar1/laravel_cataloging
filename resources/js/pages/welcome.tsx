@@ -77,7 +77,7 @@ export default function CatalogApp({ items, areas, filters }: WelcomeProps) {
                     <div className="flex justify-between items-center h-20">
                         <div className="flex items-center gap-3 cursor-pointer">
                             <div className="w-28 sm:w-40">
-                                <img className="w-full h-auto object-contain" src="/logo.png" alt="logo" />
+                                <img className="h-auto object-contain w-30" src="/CKB.png" alt="logo" />
                             </div>
                         </div>
 
